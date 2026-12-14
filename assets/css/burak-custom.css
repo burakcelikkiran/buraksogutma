@@ -1,0 +1,812 @@
+/* ==========================================================================
+   buraksogutma.com — Arino (#181818 / #FF4A17) Custom Extension Layer
+   ========================================================================== */
+
+:root {
+  --bs-accent: #FF4A17;
+  --bs-accent-hover: #e53c0c;
+  --bs-whatsapp: #25D366;
+  --bs-whatsapp-hover: #1ebe5b;
+  --bs-surface: #1E1E1E;
+  --bs-surface-2: #121212;
+  --bs-border: rgba(255, 255, 255, 0.12);
+  --bs-text-readable: rgba(254, 254, 254, 0.86);
+}
+
+/* Okunabilirlik ve Genel Denge */
+body {
+  color: var(--bs-text-readable);
+}
+
+/* Marka Logosu (SVG + Metin Wordmark) */
+.bs-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #FEFEFE;
+}
+.bs-logo:hover {
+  color: #FEFEFE;
+}
+.bs-logo-img {
+  height: 48px;
+  width: auto;
+  max-height: 48px !important;
+  display: block;
+  object-fit: contain;
+}
+.bs-logo-img--footer {
+  height: 50px;
+  max-height: 50px !important;
+}
+@media (max-width: 991px) {
+  .bs-logo-img {
+    height: 38px;
+    max-height: 38px !important;
+  }
+}
+.bs-logo_mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bs-accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(255, 74, 23, 0.35);
+}
+.bs-logo_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.bs-logo_name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #FEFEFE;
+  text-transform: uppercase;
+}
+.bs-logo_sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--bs-accent);
+  text-transform: uppercase;
+}
+
+/* Header Hizli Arama Butonu */
+.bs-header_call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bs-accent);
+  color: #fff !important;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 14px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+.bs-header_call:hover {
+  background: var(--bs-accent-hover);
+  transform: translateY(-1px);
+}
+.cs-main_header_right .cs-toolbox {
+  display: flex;
+  align-items: center;
+}
+.cs-nav .cs-nav_list > li {
+  margin-right: 26px;
+}
+.cs-nav .cs-nav_list > li > a {
+  font-size: 13px;
+}
+.cs-nav .cs-nav_list > li.active > a {
+  color: var(--bs-accent);
+}
+
+/* Buton Varyantlari */
+.bs-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.bs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+.bs-btn--accent {
+  background: var(--bs-accent);
+  color: #fff;
+}
+.bs-btn--accent:hover {
+  background: var(--bs-accent-hover);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.bs-btn--whatsapp {
+  background: var(--bs-whatsapp);
+  color: #0b2414;
+}
+.bs-btn--whatsapp:hover {
+  background: var(--bs-whatsapp-hover);
+  color: #07190e;
+  transform: translateY(-2px);
+}
+.bs-btn--outline {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FEFEFE;
+}
+.bs-btn--outline:hover {
+  border-color: var(--bs-accent);
+  color: var(--bs-accent);
+}
+.bs-btn--sm {
+  padding: 9px 18px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+/* Hero Ozellestirmeleri */
+.bs-hero_overlay {
+  position: relative;
+  height: auto !important;
+  min-height: 100vh;
+  padding: 155px 0 120px !important;
+  display: flex;
+  align-items: center;
+}
+.bs-hero_overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(16, 16, 16, 0.92) 0%, rgba(16, 16, 16, 0.78) 55%, rgba(16, 16, 16, 0.58) 100%);
+  z-index: 0;
+}
+.bs-hero_overlay .cs-shape_1 {
+  z-index: 1;
+  opacity: 0.28;
+  pointer-events: none;
+}
+.bs-hero_overlay > .container,
+.bs-hero_overlay > .cs-hero_social_wrap {
+  position: relative;
+  z-index: 2;
+}
+.bs-hero_overlay > .cs-down_btn {
+  position: absolute;
+  bottom: 24px;
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+@media (max-width: 991px) {
+  .bs-hero_overlay {
+    min-height: auto;
+    padding: 122px 0 72px !important;
+  }
+  .bs-hero_overlay > .cs-down_btn,
+  .bs-hero_overlay > .cs-hero_social_wrap {
+    display: none;
+  }
+  .cs-main_header_right .cs-icon_btn {
+    display: none !important;
+  }
+  .cs-site_header.cs-style1 {
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: blur(8px);
+  }
+  .bs-hero_badge {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+.bs-hero_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 74, 23, 0.16);
+  border: 1px solid rgba(255, 74, 23, 0.45);
+  color: #FEFEFE;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+.bs-hero_title {
+  font-size: clamp(34px, 5vw, 66px) !important;
+  line-height: 1.15 !important;
+  margin-bottom: 22px !important;
+}
+.bs-hero_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 26px;
+  font-size: 14px;
+  color: rgba(254, 254, 254, 0.85);
+}
+.bs-hero_meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.bs-hero_meta i {
+  color: var(--bs-accent);
+}
+
+/* Page Heading Arka Plan Karartma */
+.cs-page_heading {
+  position: relative;
+}
+.cs-page_heading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 16, 16, 0.76);
+}
+.cs-page_heading > .container {
+  position: relative;
+  z-index: 2;
+}
+.cs-page_title {
+  font-size: clamp(28px, 4vw, 48px) !important;
+}
+
+/* Kartlar (Hizmet, Surec, Neden Biz, Garanti, Bolge, Marka, Ariza) */
+.bs-card {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 16px;
+  padding: 28px;
+  height: 100%;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bs-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 74, 23, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.bs-card_icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 74, 23, 0.14);
+  color: var(--bs-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.bs-card_step {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.bs-card h3,
+.bs-card h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.bs-card p {
+  color: var(--bs-text-readable);
+  margin-bottom: 0;
+}
+
+/* Gorselli Hizmet & Blog Karti */
+.bs-media-card {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 16px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.bs-media-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 74, 23, 0.55);
+}
+.bs-media-card_img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #111;
+}
+.bs-media-card_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.bs-media-card:hover .bs-media-card_img img {
+  transform: scale(1.05);
+}
+.bs-media-card_badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(22, 22, 22, 0.88);
+  border: 1px solid rgba(255, 74, 23, 0.5);
+  color: #FEFEFE;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.bs-media-card_body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.bs-media-card_body h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.bs-media-card_body p {
+  font-size: 15px;
+  color: var(--bs-text-readable);
+  margin-bottom: 18px;
+  flex: 1;
+}
+.bs-media-card_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bs-accent);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+.bs-media-card_link:hover {
+  gap: 12px;
+}
+
+/* Marka Rozet Izgarasi */
+.bs-brand-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 12px;
+  color: #FEFEFE;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+.bs-brand-pill:hover {
+  border-color: var(--bs-accent);
+  color: var(--bs-accent);
+  transform: translateY(-2px);
+}
+.bs-brand-pill small {
+  font-size: 12px;
+  color: rgba(254, 254, 254, 0.55);
+  font-weight: 400;
+}
+
+/* Ozel Servis Yasal Uyari Kutusu */
+.bs-disclaimer-box {
+  background: rgba(255, 74, 23, 0.08);
+  border: 1px solid rgba(255, 74, 23, 0.35);
+  border-left: 4px solid var(--bs-accent);
+  border-radius: 12px;
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(254, 254, 254, 0.9);
+}
+.bs-disclaimer-box strong {
+  color: #FEFEFE;
+}
+
+/* Madde Listesi (Check List) */
+.bs-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+.bs-check-list li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+  color: var(--bs-text-readable);
+}
+.bs-check-list li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: var(--bs-accent);
+  font-size: 14px;
+}
+
+/* Google Yorum Karti */
+.bs-review-card {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 16px;
+  padding: 26px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.bs-review-stars {
+  color: #FBBF24;
+  font-size: 15px;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+}
+.bs-review-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--bs-text-readable);
+  flex: 1;
+  margin-bottom: 18px;
+}
+.bs-review-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--bs-border);
+  padding-top: 14px;
+  font-size: 13px;
+}
+.bs-review-author strong {
+  color: #FEFEFE;
+  display: block;
+}
+
+/* Fiyat / Seffaflik Kutusu */
+.bs-price-strip {
+  background: linear-gradient(135deg, rgba(255, 74, 23, 0.14), rgba(255, 74, 23, 0.04));
+  border: 1px solid rgba(255, 74, 23, 0.35);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+/* Zengin Icerik / Blog / Yasal Tipografi */
+.bs-prose h2 {
+  font-size: 28px;
+  margin-top: 34px;
+  margin-bottom: 14px;
+}
+.bs-prose h3 {
+  font-size: 21px;
+  margin-top: 26px;
+  margin-bottom: 10px;
+}
+.bs-prose p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--bs-text-readable);
+  margin-bottom: 16px;
+}
+.bs-prose ul,
+.bs-prose ol {
+  margin-bottom: 20px;
+  color: var(--bs-text-readable);
+}
+.bs-prose li {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+.bs-prose table {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.bs-prose th {
+  background: rgba(255, 74, 23, 0.12);
+  color: #FEFEFE;
+}
+
+/* Sidebar */
+.bs-sidebar-box {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 26px;
+}
+.bs-sidebar-box h3,
+.bs-sidebar-box h4 {
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+.bs-sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bs-sidebar-nav li {
+  border-bottom: 1px solid var(--bs-border);
+}
+.bs-sidebar-nav li:last-child {
+  border-bottom: none;
+}
+.bs-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  font-size: 14px;
+  color: var(--bs-text-readable);
+}
+.bs-sidebar-nav a:hover,
+.bs-sidebar-nav a.active {
+  color: var(--bs-accent);
+  font-weight: 600;
+}
+
+/* Formlar */
+.bs-form-wrap {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 18px;
+  padding: 32px;
+}
+.bs-form-wrap select.cs-form_field {
+  background-color: #181818;
+  color: #FEFEFE;
+}
+.bs-form-wrap .cs-form_field:focus {
+  border-color: var(--bs-accent);
+}
+.bs-form-alert {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  display: none;
+}
+.bs-form-alert.is-success {
+  display: block;
+  background: rgba(37, 211, 102, 0.14);
+  border: 1px solid rgba(37, 211, 102, 0.5);
+  color: #dfffe9;
+}
+.bs-form-alert.is-error {
+  display: block;
+  background: rgba(255, 74, 23, 0.14);
+  border: 1px solid rgba(255, 74, 23, 0.55);
+  color: #ffe3db;
+}
+
+/* Harita Kapsayicisi */
+.bs-map-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--bs-border);
+  background: #111;
+}
+.bs-map-wrap iframe {
+  width: 100%;
+  height: 430px;
+  border: 0;
+  display: block;
+}
+
+/* Galeri (Calismalarimiz) */
+.bs-gallery-card {
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #111;
+  border: 1px solid var(--bs-border);
+}
+.bs-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.bs-gallery-card:hover img {
+  transform: scale(1.06);
+}
+.bs-gallery-card_overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 12, 12, 0.92) 70%);
+}
+.bs-gallery-card_overlay h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+  color: #FEFEFE;
+}
+.bs-gallery-card_overlay span {
+  font-size: 13px;
+  color: rgba(254, 254, 254, 0.78);
+}
+
+/* Mobil Alt Sabit CTA Bari */
+.bs-mobile-sticky {
+  display: none;
+}
+@media (max-width: 991px) {
+  .bs-header_call {
+    display: none;
+  }
+  body {
+    padding-bottom: 68px;
+  }
+  .bs-mobile-sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 990;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: #111;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .bs-mobile-sticky a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .bs-mobile-sticky_call {
+    background: var(--bs-accent);
+    color: #fff;
+  }
+  .bs-mobile-sticky_wa {
+    background: var(--bs-whatsapp);
+    color: #0b2414;
+  }
+  .cs-scrollup {
+    bottom: 80px;
+  }
+}
+
+/* KVKK Cerez Yonetim Banner & Modal */
+.bs-cookie-banner {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  max-width: 980px;
+  margin: 0 auto;
+  z-index: 9990;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 22px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: none;
+}
+.bs-cookie-banner.is-visible {
+  display: block;
+}
+@media (max-width: 991px) {
+  .bs-cookie-banner {
+    bottom: 76px;
+    left: 12px;
+    right: 12px;
+    padding: 18px;
+  }
+}
+.bs-cookie-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 9995;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.bs-cookie-modal-backdrop.is-open {
+  display: flex;
+}
+.bs-cookie-modal {
+  width: 100%;
+  max-width: 620px;
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 28px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.bs-cookie-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bs-border);
+}
+.bs-cookie-row:last-of-type {
+  border-bottom: none;
+}
+.bs-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.bs-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.bs-switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #3a3a3a;
+  transition: 0.25s;
+  border-radius: 999px;
+}
+.bs-switch-slider::before {
+  position: absolute;
+  content: '';
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #fff;
+  transition: 0.25s;
+  border-radius: 50%;
+}
+.bs-switch input:checked + .bs-switch-slider {
+  background-color: var(--bs-accent);
+}
+.bs-switch input:checked + .bs-switch-slider::before {
+  transform: translateX(22px);
+}
+.bs-switch input:disabled + .bs-switch-slider {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

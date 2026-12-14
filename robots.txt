@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /src/
+Disallow: /data/
+Disallow: /views/
+Disallow: /storage/
+Disallow: /docs/
+Disallow: /tests/
+Disallow: /api/
+
+Sitemap: https://buraksogutma.com/sitemap.xml

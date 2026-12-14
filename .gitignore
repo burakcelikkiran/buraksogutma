@@ -1,0 +1,28 @@
+# macOS / Windows / Editor
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Yerel Gizli Ayarlar (Canlı SMTP şifresi, Turnstile secret vb.)
+.env
+.env.*
+config/local.php
+
+# Runtime / Müşteri Verileri ve Loglar (KVKK gereği asla commit edilmez)
+storage/leads.jsonl
+storage/logs/*
+!storage/logs/.gitkeep
+storage/ratelimit/*
+!storage/ratelimit/.gitkeep
+*.log
+*.jsonl
+
+# Paket / Arşiv Çıktıları
+*.zip
+dist/

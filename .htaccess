@@ -1,0 +1,52 @@
+# buraksogutma.com — Hostinger Apache / LiteSpeed Configuration
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Hassas klasor ve belgelere dogrudan web erisimini engelle
+    RewriteRule ^(config|src|data|views|storage|docs|tests)(/.*)?$ - [F,L,NC]
+    RewriteRule \.(md|jsonl|log|bak|env|ini|sh|sql)$ - [F,L,NC]
+
+    # 2. Canli ortamda HTTPS ve non-www (https://buraksogutma.com) zorla
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^(.*)$ https://buraksogutma.com/$1 [L,R=301]
+
+    # 3. Trailing slash normalizasyonu (klasor olmayan URL'lerde sondaki / kaldirilir)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [R=301,L]
+
+    # 4. Mevcut fiziksel dosya veya klasor degilse index.php Front Controller'a yonlendir
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Guvenlik Basliklari
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Gzip Sikistirma
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Statik Varlik Onbellekleme (Core Web Vitals)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
