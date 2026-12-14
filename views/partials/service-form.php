@@ -59,7 +59,7 @@ $GLOBALS['HAS_SERVICE_FORM'] = true;
     <div class="col-sm-4">
       <label class="cs-primary_color" for="bs_brand">Marka</label>
       <select id="bs_brand" name="brand" class="cs-form_field">
-        <option value="Belirtilmedi">Marka Seçiniz (Opsiyonel)</option>
+        <option value="Belirtilmedi">Marka (Opsiyonel)</option>
         <?php foreach ($brands as $b): ?>
           <option value="<?= e($b['name']) ?>" <?= $preBrand === $b['name'] ? 'selected' : '' ?>><?= e($b['name']) ?></option>
         <?php endforeach; ?>

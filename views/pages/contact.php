@@ -72,7 +72,7 @@ View::partial('page-hero', [
 
     <div class="cs-height_70 cs-height_lg_45"></div>
     <div class="bs-map-wrap">
-      <iframe src="<?= e(site_config('contact.maps_embed_url')) ?>" title="Burak Soğutma Özel Servis Google Harita Konumu" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe src="<?= e(site_config('contact.maps_embed_url')) ?>" title="Burak Soğutma Özel Servis Google Harita Konumu" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </section>
