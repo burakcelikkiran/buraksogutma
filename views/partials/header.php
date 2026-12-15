@@ -1,7 +1,22 @@
 <?php
 declare(strict_types=1);
-$navServices = array_slice(load_data('services'), 0, 8);
+$allServices = load_data('services');
 $navRegions = load_data('regions');
+
+$megaGroups = [
+    [
+        'title' => 'Soğutma & Ticari',
+        'slugs' => ['buzdolabi-servisi', 'derin-dondurucu-servisi', 'ticari-sogutma-servisi'],
+    ],
+    [
+        'title' => 'Yıkama & Kurutma',
+        'slugs' => ['beyaz-esya-servisi', 'camasir-makinesi-servisi', 'kurutma-makinesi-servisi', 'camasir-kurutma-makinesi-servisi', 'bulasik-makinesi-servisi'],
+    ],
+    [
+        'title' => 'Pişirme & İklimlendirme',
+        'slugs' => ['firin-servisi', 'ankastre-firin-servisi', 'ankastre-ocak-servisi', 'klima-servisi', 'kombi-servisi'],
+    ],
+];
 ?>
 <!-- Start Header Section -->
 <header class="cs-site_header cs-style1 text-uppercase cs-sticky_header">
@@ -19,14 +34,30 @@ $navRegions = load_data('regions');
               <li class="<?= is_active('/') ? 'active' : '' ?>">
                 <a href="<?= e(url('/')) ?>">Anasayfa</a>
               </li>
-              <li class="menu-item-has-children <?= is_active('/hizmetlerimiz') ? 'active' : '' ?>">
+              <li class="menu-item-has-children cs-mega_menu bs-mega_menu <?= is_active('/hizmetlerimiz') ? 'active' : '' ?>">
                 <a href="<?= e(url('/hizmetlerimiz')) ?>">Hizmetlerimiz</a>
-                <ul>
-                  <li><a href="<?= e(url('/hizmetlerimiz')) ?>">Tüm Hizmetler (13)</a></li>
-                  <?php foreach ($navServices as $s): ?>
-                  <li><a href="<?= e(url('/hizmetlerimiz/' . $s['slug'])) ?>"><?= e($s['short_name'] ?? $s['name']) ?></a></li>
+                <ul class="cs-mega_wrapper bs-mega_services">
+                  <?php foreach ($megaGroups as $grp): ?>
+                  <li class="bs-mega_col">
+                    <span class="bs-mega_cat"><?= e($grp['title']) ?></span>
+                    <ul class="bs-mega_links">
+                      <?php foreach ($grp['slugs'] as $slug): ?>
+                        <?php $srv = find_by_slug($allServices, $slug); if (!$srv) continue; ?>
+                        <li>
+                          <a href="<?= e(url('/hizmetlerimiz/' . $srv['slug'])) ?>" class="<?= current_path() === '/hizmetlerimiz/' . $srv['slug'] ? 'is-current' : '' ?>">
+                            <span><?= e($srv['name']) ?></span>
+                          </a>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </li>
                   <?php endforeach; ?>
-                  <li><a href="<?= e(url('/hizmetlerimiz/ticari-sogutma-servisi')) ?>">Ticari Soğutma Servisi</a></li>
+                  <li class="bs-mega_footer">
+                    <a href="<?= e(url('/hizmetlerimiz')) ?>" class="bs-mega_all_link">
+                      <span>Tüm 13 Hizmeti İncele</span>
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </li>
                 </ul>
               </li>
               <li class="menu-item-has-children <?= is_active('/bolgelerimiz') ? 'active' : '' ?>">
