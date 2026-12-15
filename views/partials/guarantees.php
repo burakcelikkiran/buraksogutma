@@ -42,12 +42,9 @@ $commitments = [
 <section>
   <div class="container">
     <div class="cs-section_heading cs-style1 text-center">
-      <h3 class="cs-section_subtitle">Müşterilerimize Verdiğimiz Sözler</h3>
       <h2 class="cs-section_title">Garanti ve Taahhütlerimiz</h2>
-      <div class="cs-height_15 cs-height_lg_10"></div>
-      <p style="max-width:700px;margin:0 auto;">1996'dan beri bölgemizde ayakta kalmamızın tek sebebi işimizi temiz yapmak ve bir sonraki gün komşunuza bizi rahatlıkla önerebilmenizi sağlamaktır.</p>
     </div>
-    <div class="cs-height_45 cs-height_lg_30"></div>
+    <div class="cs-height_40 cs-height_lg_25"></div>
     <div class="bs-slider-wrap">
       <div class="bs-slider" data-bs-slider="guarantees">
         <?php foreach ($commitments as $c): ?>

@@ -942,4 +942,10 @@ body {
   color: #FBBF24;
   letter-spacing: 1px;
 }
+@media (min-width: 992px) {
+  .bs-title-singleline {
+    font-size: clamp(30px, 2.7vw, 38px) !important;
+    white-space: nowrap;
+  }
+}
 

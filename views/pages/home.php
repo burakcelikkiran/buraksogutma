@@ -44,7 +44,7 @@ if (count($featuredServices) < 3) {
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="bs-btn bs-btn--whatsapp">
           <i class="fa-brands fa-whatsapp"></i> WhatsApp'tan Randevu Al
         </a>
-        <a href="#servis-formu" class="bs-btn bs-btn--outline">
+        <a href="<?= e(url('/iletisim')) ?>" class="bs-btn bs-btn--outline">
           <i class="fa-regular fa-calendar-check"></i> Online Talep Oluştur
         </a>
       </div>
@@ -71,13 +71,13 @@ if (count($featuredServices) < 3) {
 <section id="hizmetler">
   <div class="container">
     <div class="row align-items-end mb-4">
-      <div class="col-lg-8">
+      <div class="col-lg-9">
         <div class="cs-section_heading cs-style1">
           <h3 class="cs-section_subtitle">Ev Tipi &amp; Ticari Soğutma</h3>
-          <h2 class="cs-section_title">Yerinde Teknik Servis Hizmetlerimiz</h2>
+          <h2 class="cs-section_title bs-title-singleline">Yerinde Teknik Servis Hizmetlerimiz</h2>
         </div>
       </div>
-      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+      <div class="col-lg-3 text-lg-end mt-3 mt-lg-0">
         <a href="<?= e(url('/hizmetlerimiz')) ?>" class="cs-text_btn">
           <span>Tüm 13 Hizmeti Gör</span>
           <i class="fa-solid fa-arrow-right ms-2"></i>
@@ -231,35 +231,4 @@ if (count($featuredServices) < 3) {
 <?php View::partial('faq-accordion', ['faqs' => $faqs, 'heading' => 'Sıkça Sorulan Sorular', 'subtitle' => 'Hizmet & Fiyat Politikamız']); ?>
 <!-- End FAQ -->
 
-<div class="cs-height_120 cs-height_lg_70"></div>
-
-<!-- Start Quick Service Form + Map -->
-<section id="servis-formu">
-  <div class="container">
-    <div class="row g-4 align-items-start">
-      <div class="col-lg-7">
-        <?php View::partial('service-form', ['services' => $services, 'regions' => $regions, 'brands' => $brands]); ?>
-      </div>
-      <div class="col-lg-5">
-        <div class="bs-card mb-4">
-          <h3 style="margin-bottom:14px;">Atölye ve İletişim Bilgilerimiz</h3>
-          <ul class="bs-check-list mb-3">
-            <li><strong>Adres:</strong> <?= e(site_config('contact.address_full')) ?></li>
-            <li><strong>Telefon &amp; WhatsApp:</strong> <a href="<?= e(tel_link()) ?>" style="color:#FF4A17;"><?= e(site_config('contact.phone_display')) ?></a></li>
-            <li><strong>E-posta:</strong> <a href="mailto:<?= e(site_config('contact.email')) ?>"><?= e(site_config('contact.email')) ?></a></li>
-            <li><strong>Çalışma Saatleri:</strong> Pzt–Cmt 09:00–18:00 · Pazar Kapalı (WhatsApp ön randevu açık)</li>
-            <li><strong>Başlangıç Bedeli:</strong> <?= e(site_config('pricing.starting_fee_display')) ?> (<?= e(site_config('pricing.payment_summary')) ?>)</li>
-          </ul>
-          <div class="bs-btn-group">
-            <a href="<?= e(tel_link()) ?>" class="bs-btn bs-btn--accent bs-btn--sm"><i class="fa-solid fa-phone"></i> Ara</a>
-            <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="bs-btn bs-btn--whatsapp bs-btn--sm"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-          </div>
-        </div>
-        <div class="bs-map-wrap">
-          <iframe src="<?= e(site_config('contact.maps_embed_url')) ?>" title="Burak Soğutma Özel Servis Konumu" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 <div class="cs-height_120 cs-height_lg_70"></div>

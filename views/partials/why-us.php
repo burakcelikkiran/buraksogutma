@@ -25,18 +25,10 @@ $reasons = [
 ?>
 <section>
   <div class="container">
-    <div class="row align-items-end mb-4">
-      <div class="col-lg-7">
-        <div class="cs-section_heading cs-style1">
-          <h3 class="cs-section_subtitle">1996'dan Beri Tercih Edilen Özel Servis</h3>
-          <h2 class="cs-section_title">Neden Burak Soğutma?</h2>
-        </div>
-      </div>
-      <div class="col-lg-5">
-        <p class="mb-0">Çayırova, Gebze, Darıca, Bayramoğlu, Tuzla ve Pendik'te binlerce ev ve işletmenin güvendiği, sözünün arkasında duran yerel teknik servis anlayışı.</p>
-      </div>
+    <div class="cs-section_heading cs-style1 text-center">
+      <h2 class="cs-section_title">Neden Burak Soğutma?</h2>
     </div>
-    <div class="cs-height_30 cs-height_lg_20"></div>
+    <div class="cs-height_40 cs-height_lg_25"></div>
     <div class="bs-slider-wrap">
       <div class="bs-slider" data-bs-slider="why-us">
         <?php foreach ($reasons as $item): ?>

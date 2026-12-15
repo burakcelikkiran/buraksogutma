@@ -30,8 +30,5 @@ $brands = $brands ?? load_data('brands');
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="bs-disclaimer-box mt-4">
-      <strong>Önemli Bilgilendirme:</strong> Burak Soğutma, yukarıda listelenen markaların yetkili servisi değildir; tüm bu markaların garanti dışı cihazlarına yerinde bakım ve onarım sunan <strong>bağımsız özel teknik servistir</strong>.
-    </div>
   </div>
 </section>
