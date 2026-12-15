@@ -27,10 +27,6 @@ if (count($featuredServices) < 3) {
   <div class="cs-shape_1"></div>
   <div class="container">
     <div class="cs-hero_text">
-      <div class="bs-hero_badge">
-        <i class="fa-solid fa-shield-halved" style="color:#FF4A17;"></i>
-        <span>1996'dan Beri 30 Yıllık Tecrübe · Bağımsız Özel Teknik Servis</span>
-      </div>
       <h1 class="cs-hero_title bs-hero_title wow fadeInRight" data-wow-duration="0.7s">
         Beyaz Eşya ve Soğutma Cihazlarınız İçin <span style="color:#FF4A17;">Yerinde</span> Teknik Destek
       </h1>
