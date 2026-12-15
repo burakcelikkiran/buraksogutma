@@ -1098,3 +1098,190 @@ body {
   }
 }
 
+/* ==========================================================================
+   İletişim Mega Menü (Arino Side-Header Stilinde, Logosuz & Sosyal İkonsuz)
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .cs-nav .cs-nav_list .bs-mega_contact.cs-mega_wrapper {
+    width: min(760px, 92vw) !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    padding: 28px 30px !important;
+    background: radial-gradient(circle at 0% 0%, rgba(255, 74, 23, 0.12) 0%, rgba(20, 20, 20, 0.98) 55%), #141414;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 2px solid var(--bs-accent);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    text-transform: none;
+    align-items: start;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact > li {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    width: auto;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 12px;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #FEFEFE;
+    margin-bottom: 18px;
+    text-transform: none;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-btn {
+    padding: 10px 18px !important;
+    font-size: 13.5px !important;
+    text-transform: none;
+    text-align: center;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-btn--accent {
+    color: #fff !important;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-btn--whatsapp {
+    color: #0b2414 !important;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_page_link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 4px 0 !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px !important;
+    font-weight: 600;
+    color: var(--bs-accent) !important;
+    text-align: left !important;
+    text-transform: none;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_page_link:hover {
+    color: #FEFEFE !important;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_details {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: 26px;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_cat {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--bs-accent);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info {
+    position: static !important;
+    width: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none;
+    display: flex !important;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(254, 254, 254, 0.86);
+    text-transform: none;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info i {
+    color: var(--bs-accent);
+    margin-top: 3px;
+    width: 15px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info a {
+    padding: 0 !important;
+    font-size: 13.5px !important;
+    text-align: left !important;
+    color: #FEFEFE;
+    text-transform: none;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info a:hover {
+    color: var(--bs-accent);
+  }
+}
+
+@media (max-width: 1199px) {
+  .cs-nav .cs-nav_list .bs-mega_contact {
+    padding: 12px 16px 16px !important;
+    background: rgba(255, 255, 255, 0.02);
+    text-transform: none;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #FEFEFE;
+    margin-bottom: 12px;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_page_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 14px;
+    padding: 0 !important;
+    font-size: 13px !important;
+    color: var(--bs-accent) !important;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_cat {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--bs-accent);
+    margin-bottom: 8px;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(254, 254, 254, 0.85);
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info i {
+    color: var(--bs-accent);
+    margin-top: 3px;
+    width: 14px;
+    flex-shrink: 0;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info a {
+    padding: 0 !important;
+    font-size: 13px !important;
+    color: #FEFEFE;
+  }
+}
+

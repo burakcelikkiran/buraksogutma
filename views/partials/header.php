@@ -84,80 +84,52 @@ $megaGroups = [
                   <li><a href="<?= e(url('/sss')) ?>">Sıkça Sorulan Sorular</a></li>
                 </ul>
               </li>
-              <li class="<?= is_active('/iletisim') ? 'active' : '' ?>">
+              <li class="menu-item-has-children cs-mega_menu bs-mega_contact_menu <?= is_active('/iletisim') ? 'active' : '' ?>">
                 <a href="<?= e(url('/iletisim')) ?>">İletişim</a>
+                <ul class="cs-mega_wrapper bs-mega_contact">
+                  <li class="bs-mega_contact_cta">
+                    <div class="bs-mega_contact_heading">Yerinde teknik destek mi gerekiyor? Hemen ulaşın.</div>
+                    <div class="bs-btn-group">
+                      <a href="<?= e(tel_link()) ?>" class="bs-btn bs-btn--accent bs-btn--sm">
+                        <i class="fa-solid fa-phone"></i> Hemen Ara
+                      </a>
+                      <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="bs-btn bs-btn--whatsapp bs-btn--sm">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                      </a>
+                    </div>
+                    <a href="<?= e(url('/iletisim')) ?>" class="bs-mega_all_link bs-mega_contact_page_link">
+                      <span>İletişim &amp; Randevu Formu</span>
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </li>
+                  <li class="bs-mega_contact_details">
+                    <span class="bs-mega_cat">İletişim Bilgileri</span>
+                    <ul class="bs-mega_contact_info">
+                      <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="<?= e(tel_link()) ?>"><?= e(site_config('contact.phone_display')) ?></a>
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:<?= e(site_config('contact.email')) ?>"><?= e(site_config('contact.email')) ?></a>
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span><?= e(site_config('contact.address_full')) ?></span>
+                      </li>
+                      <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Pzt–Cmt: 09:00–18:00 · Pazar: Kapalı (WhatsApp ön randevu)</span>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
               </li>
             </ul>
-          </div>
-        </div>
-        <div class="cs-main_header_right">
-          <div class="cs-toolbox">
-            <span class="cs-icon_btn" role="button" tabindex="0" aria-label="Hızlı İletişim Menüsü">
-              <span class="cs-icon_btn_in">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-              </span>
-            </span>
           </div>
         </div>
       </div>
     </div>
   </div>
 </header>
-
-<!-- Arino Side Header Drawer -->
-<div class="cs-side_header">
-  <button class="cs-close" aria-label="Menüyü Kapat"></button>
-  <div class="cs-side_header_overlay"></div>
-  <div class="cs-side_header_in">
-    <div class="cs-side_header_shape"></div>
-    <a class="cs-site_branding bs-logo" href="<?= e(url('/')) ?>" aria-label="Burak Soğutma Özel Teknik Servis">
-      <img src="<?= e(asset('assets/img/logo-burak.webp')) ?>" alt="Burak Soğutma Özel Teknik Servis" class="bs-logo-img" width="187" height="48">
-    </a>
-    <div class="cs-side_header_box">
-      <h2 class="cs-side_header_heading">Yerinde teknik destek mi gerekiyor? Hemen ulaşın.</h2>
-      <p style="font-size:14px;margin-top:12px;">Servis başlangıç bedeli <strong style="color:#fff;"><?= e(site_config('pricing.starting_fee_display')) ?></strong> · Ödeme: <strong style="color:#fff;"><?= e(site_config('pricing.payment_summary')) ?></strong></p>
-      <div class="bs-btn-group" style="margin-top:16px;">
-        <a href="<?= e(tel_link()) ?>" class="bs-btn bs-btn--accent bs-btn--sm"><i class="fa-solid fa-phone"></i> Hemen Ara</a>
-        <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="bs-btn bs-btn--whatsapp bs-btn--sm"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-      </div>
-    </div>
-    <div class="cs-side_header_box">
-      <h3 class="cs-side_header_title cs-primary_color">İletişim Bilgileri</h3>
-      <ul class="cs-contact_info cs-style1 cs-mp0">
-        <li>
-          <i class="fa-solid fa-phone" style="color:#FF4A17;"></i>
-          <a href="<?= e(tel_link()) ?>"><?= e(site_config('contact.phone_display')) ?></a>
-        </li>
-        <li>
-          <i class="fa-solid fa-envelope" style="color:#FF4A17;"></i>
-          <a href="mailto:<?= e(site_config('contact.email')) ?>"><?= e(site_config('contact.email')) ?></a>
-        </li>
-        <li>
-          <i class="fa-solid fa-location-dot" style="color:#FF4A17;"></i>
-          <span><?= e(site_config('contact.address_full')) ?></span>
-        </li>
-        <li>
-          <i class="fa-solid fa-clock" style="color:#FF4A17;"></i>
-          <span>Pzt–Cmt: 09:00–18:00<br>Pazar: Kapalı (WhatsApp ön randevu)</span>
-        </li>
-      </ul>
-    </div>
-    <div class="cs-side_header_box">
-      <div class="cs-social_btns cs-style1">
-        <a href="<?= e(site_config('social.instagram')) ?>" target="_blank" rel="noopener" class="cs-center" aria-label="Instagram">
-          <i class="fa-brands fa-instagram"></i>
-        </a>
-        <a href="<?= e(site_config('social.facebook')) ?>" target="_blank" rel="noopener" class="cs-center" aria-label="Facebook">
-          <i class="fa-brands fa-facebook-f"></i>
-        </a>
-        <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="cs-center" aria-label="WhatsApp">
-          <i class="fa-brands fa-whatsapp"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
 <!-- End Header Section -->
