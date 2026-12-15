@@ -1108,9 +1108,8 @@ body {
     grid-template-columns: 1fr 1.15fr;
     gap: 28px;
     padding: 28px 30px !important;
-    background: radial-gradient(circle at 0% 0%, rgba(255, 74, 23, 0.12) 0%, rgba(20, 20, 20, 0.98) 55%), #141414;
+    background: #141414;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-top: 2px solid var(--bs-accent);
     border-radius: 0 0 16px 16px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     text-transform: none;
@@ -1158,12 +1157,12 @@ body {
     font-family: 'Poppins', sans-serif;
     font-size: 13px !important;
     font-weight: 600;
-    color: var(--bs-accent) !important;
+    color: #FEFEFE !important;
     text-align: left !important;
     text-transform: none;
   }
   .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_page_link:hover {
-    color: #FEFEFE !important;
+    color: var(--bs-accent) !important;
   }
   .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_details {
     border-left: 1px solid rgba(255, 255, 255, 0.1);
@@ -1176,7 +1175,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.9px;
     text-transform: uppercase;
-    color: var(--bs-accent);
+    color: #FEFEFE;
     padding-bottom: 10px;
     margin-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -1245,6 +1244,9 @@ body {
     margin: 12px 0 14px;
     padding: 0 !important;
     font-size: 13px !important;
+    color: #FEFEFE !important;
+  }
+  .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_page_link:hover {
     color: var(--bs-accent) !important;
   }
   .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_cat {
@@ -1253,7 +1255,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: var(--bs-accent);
+    color: #FEFEFE;
     margin-bottom: 8px;
   }
   .cs-nav .cs-nav_list .bs-mega_contact .bs-mega_contact_info {

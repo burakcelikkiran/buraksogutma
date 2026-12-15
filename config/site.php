@@ -16,7 +16,7 @@ $config = [
     'production_url' => 'https://buraksogutma.com',
     'locale' => 'tr_TR',
     'lang' => 'tr',
-    'asset_version' => '1.0.7',
+    'asset_version' => '1.0.8',
 
     // Şahıs Şirketi Yasal Künye (Canlıya alırken VKN/Veri Sorumlusu adı isteğe göre güncellenebilir)
     'legal' => [
