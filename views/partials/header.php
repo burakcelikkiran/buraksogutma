@@ -92,10 +92,6 @@ $megaGroups = [
         </div>
         <div class="cs-main_header_right">
           <div class="cs-toolbox">
-            <a href="<?= e(tel_link()) ?>" class="bs-header_call">
-              <i class="fa-solid fa-phone"></i>
-              <span><?= e(site_config('contact.phone_display')) ?></span>
-            </a>
             <span class="cs-icon_btn" role="button" tabindex="0" aria-label="Hızlı İletişim Menüsü">
               <span class="cs-icon_btn_in">
                 <span></span>
