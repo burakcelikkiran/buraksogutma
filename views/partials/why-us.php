@@ -36,17 +36,19 @@ $reasons = [
         <p class="mb-0">Çayırova, Gebze, Darıca, Bayramoğlu, Tuzla ve Pendik'te binlerce ev ve işletmenin güvendiği, sözünün arkasında duran yerel teknik servis anlayışı.</p>
       </div>
     </div>
-    <div class="cs-height_35 cs-height_lg_25"></div>
-    <div class="row g-4">
-      <?php foreach ($reasons as $item): ?>
-      <div class="col-lg-3 col-md-6">
-        <div class="bs-card">
-          <div class="bs-card_icon"><i class="<?= e($item['icon']) ?>"></i></div>
-          <h3><?= e($item['title']) ?></h3>
-          <p><?= e($item['text']) ?></p>
+    <div class="cs-height_30 cs-height_lg_20"></div>
+    <div class="bs-slider-wrap">
+      <div class="bs-slider" data-bs-slider="why-us">
+        <?php foreach ($reasons as $item): ?>
+        <div>
+          <div class="bs-card">
+            <div class="bs-card_icon"><i class="<?= e($item['icon']) ?>"></i></div>
+            <h3><?= e($item['title']) ?></h3>
+            <p><?= e($item['text']) ?></p>
+          </div>
         </div>
+        <?php endforeach; ?>
       </div>
-      <?php endforeach; ?>
     </div>
   </div>
 </section>

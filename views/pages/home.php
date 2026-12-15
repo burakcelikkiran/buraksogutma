@@ -3,11 +3,22 @@ declare(strict_types=1);
 /** @var array $services */
 /** @var array $regions */
 /** @var array $brands */
-/** @var array $faults */
 /** @var array $blog */
 /** @var array $reviews */
-/** @var array $gallery */
 /** @var array $faqs */
+
+// Anasayfada öne çıkan 3 ana hizmet
+$featuredSlugs = ['buzdolabi-servisi', 'camasir-makinesi-servisi', 'ticari-sogutma-servisi'];
+$featuredServices = [];
+foreach ($featuredSlugs as $fSlug) {
+    $found = find_by_slug($services, $fSlug);
+    if ($found) {
+        $featuredServices[] = $found;
+    }
+}
+if (count($featuredServices) < 3) {
+    $featuredServices = array_slice($services, 0, 3);
+}
 ?>
 <!-- Start Hero -->
 <div class="cs-hero cs-style1 cs-bg cs-fixed_bg cs-shape_wrap_1 bs-hero_overlay" data-src="<?= e(url('assets/img/generated/hero-main.webp')) ?>" id="home">
@@ -37,11 +48,6 @@ declare(strict_types=1);
           <i class="fa-regular fa-calendar-check"></i> Online Talep Oluştur
         </a>
       </div>
-      <div class="bs-hero_meta">
-        <span><i class="fa-solid fa-check-circle"></i> Servis Başlangıç Bedeli: <strong><?= e(site_config('pricing.starting_fee_display')) ?></strong></span>
-        <span><i class="fa-solid fa-check-circle"></i> Ödeme: <strong><?= e(site_config('pricing.payment_summary')) ?></strong></span>
-        <span><i class="fa-solid fa-clock"></i> Pzt–Cmt 09:00–18:00 (Pazar WhatsApp Ön Randevu)</span>
-      </div>
     </div>
   </div>
   <div class="cs-hero_social_wrap cs-primary_font cs-primary_color">
@@ -61,7 +67,7 @@ declare(strict_types=1);
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 
-<!-- Start Services Grid -->
+<!-- Start Featured 3 Services -->
 <section id="hizmetler">
   <div class="container">
     <div class="row align-items-end mb-4">
@@ -80,7 +86,7 @@ declare(strict_types=1);
     </div>
     <div class="cs-height_25 cs-height_lg_15"></div>
     <div class="row g-4">
-      <?php foreach ($services as $srv): ?>
+      <?php foreach ($featuredServices as $srv): ?>
       <div class="col-lg-4 col-md-6">
         <article class="bs-media-card">
           <a href="<?= e(url('/hizmetlerimiz/' . $srv['slug'])) ?>" class="bs-media-card_img">
@@ -99,37 +105,43 @@ declare(strict_types=1);
       </div>
       <?php endforeach; ?>
     </div>
+    <div class="text-center mt-5">
+      <a href="<?= e(url('/hizmetlerimiz')) ?>" class="bs-btn bs-btn--accent">
+        <span>Diğer hizmetlerimiz için tıklayınız</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
   </div>
 </section>
-<!-- End Services Grid -->
+<!-- End Featured 3 Services -->
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 
-<!-- Start Process Steps -->
-<?php View::partial('process-steps'); ?>
-<!-- End Process Steps -->
-
-<div class="cs-height_120 cs-height_lg_70"></div>
-
-<!-- Start Why Burak Sogutma -->
+<!-- Start Why Burak Sogutma (Moved Up + 3s Infinite Slider) -->
 <?php View::partial('why-us'); ?>
 <!-- End Why Burak Sogutma -->
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 
-<!-- Start Guarantees -->
+<!-- Start Process Steps (3s Infinite Slider) -->
+<?php View::partial('process-steps'); ?>
+<!-- End Process Steps -->
+
+<div class="cs-height_120 cs-height_lg_70"></div>
+
+<!-- Start Guarantees (3s Infinite Slider) -->
 <?php View::partial('guarantees'); ?>
 <!-- End Guarantees -->
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 
-<!-- Start Brands -->
+<!-- Start Brands (Single-Row Auto Slider) -->
 <?php View::partial('brands-marquee', ['brands' => $brands]); ?>
 <!-- End Brands -->
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 
-<!-- Start Regions -->
+<!-- Start Regions (İl & İlçe Auto Slider) -->
 <section>
   <div class="container">
     <div class="row align-items-end mb-4">
@@ -146,17 +158,18 @@ declare(strict_types=1);
         </a>
       </div>
     </div>
-    <div class="row g-4">
-      <?php foreach ($regions as $r): ?>
-      <div class="col-lg-3 col-md-4 col-sm-6">
-        <a href="<?= e(url('/bolgelerimiz/' . $r['slug'])) ?>" class="bs-card d-block text-decoration-none">
-          <div class="bs-card_icon"><i class="fa-solid fa-location-dot"></i></div>
-          <div class="bs-card_step"><?= e($r['city']) ?></div>
-          <h3><?= e($r['name']) ?></h3>
-          <p style="font-size:14px;"><?= e($r['short_desc']) ?></p>
-        </a>
+    <div class="bs-slider-wrap">
+      <div class="bs-slider" data-bs-slider="regions">
+        <?php foreach ($regions as $r): ?>
+        <div>
+          <a href="<?= e(url('/bolgelerimiz/' . $r['slug'])) ?>" class="bs-region-card">
+            <div class="bs-card_icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="bs-card_step"><?= e($r['city']) ?></div>
+            <h3><?= e($r['name']) ?></h3>
+          </a>
+        </div>
+        <?php endforeach; ?>
       </div>
-      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -164,79 +177,9 @@ declare(strict_types=1);
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 
-<!-- Start Common Faults Preview -->
-<section>
-  <div class="container">
-    <div class="row align-items-end mb-4">
-      <div class="col-lg-8">
-        <div class="cs-section_heading cs-style1">
-          <h3 class="cs-section_subtitle">Arıza &amp; Ön Kontrol Rehberi</h3>
-          <h2 class="cs-section_title">En Sık Görülen Beyaz Eşya Arızaları</h2>
-        </div>
-      </div>
-      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="<?= e(url('/arizalar')) ?>" class="cs-text_btn">
-          <span>Tüm Arıza Rehberleri</span>
-          <i class="fa-solid fa-arrow-right ms-2"></i>
-        </a>
-      </div>
-    </div>
-    <div class="row g-4">
-      <?php foreach ($faults as $f): ?>
-      <div class="col-lg-3 col-md-6">
-        <a href="<?= e(url('/arizalar/' . $f['slug'])) ?>" class="bs-card d-block text-decoration-none">
-          <div class="bs-card_icon"><i class="<?= e($f['icon']) ?>"></i></div>
-          <h3><?= e($f['title']) ?></h3>
-          <p style="font-size:14px;"><?= e($f['excerpt']) ?></p>
-        </a>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-<!-- End Common Faults Preview -->
-
-<div class="cs-height_120 cs-height_lg_70"></div>
-
-<!-- Start Gallery Preview -->
-<section>
-  <div class="container">
-    <div class="row align-items-end mb-4">
-      <div class="col-lg-8">
-        <div class="cs-section_heading cs-style1">
-          <h3 class="cs-section_subtitle">Sahadan Kareler</h3>
-          <h2 class="cs-section_title">Çalışmalarımız</h2>
-        </div>
-      </div>
-      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="<?= e(url('/calismalarimiz')) ?>" class="cs-text_btn">
-          <span>Tüm Galeriyi Gör</span>
-          <i class="fa-solid fa-arrow-right ms-2"></i>
-        </a>
-      </div>
-    </div>
-    <div class="row g-4">
-      <?php foreach (array_slice($gallery, 0, 6) as $g): ?>
-      <div class="col-lg-4 col-md-6">
-        <a href="<?= e(url('/calismalarimiz')) ?>" class="bs-gallery-card">
-          <img src="<?= e(url($g['image'])) ?>" alt="<?= e($g['title']) ?> — <?= e($g['region']) ?>" width="640" height="480" loading="lazy" decoding="async">
-          <div class="bs-gallery-card_overlay">
-            <h3><?= e($g['title']) ?></h3>
-            <span><?= e($g['region']) ?> · <?= e($g['category_label']) ?></span>
-          </div>
-        </a>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-<!-- End Gallery Preview -->
-
-<div class="cs-height_120 cs-height_lg_70"></div>
-
-<!-- Start Google Reviews -->
-<?php View::partial('reviews-slider', ['reviews' => $reviews, 'limit' => 6]); ?>
-<!-- End Google Reviews -->
+<!-- Start Real Google Reviews -->
+<?php View::partial('reviews-slider', ['reviews' => $reviews]); ?>
+<!-- End Real Google Reviews -->
 
 <div class="cs-height_120 cs-height_lg_70"></div>
 

@@ -47,26 +47,28 @@ $commitments = [
       <div class="cs-height_15 cs-height_lg_10"></div>
       <p style="max-width:700px;margin:0 auto;">1996'dan beri bölgemizde ayakta kalmamızın tek sebebi işimizi temiz yapmak ve bir sonraki gün komşunuza bizi rahatlıkla önerebilmenizi sağlamaktır.</p>
     </div>
-    <div class="cs-height_55 cs-height_lg_35"></div>
-    <div class="row g-4">
-      <?php foreach ($commitments as $c): ?>
-      <div class="col-lg-6">
-        <div class="bs-card">
-          <div class="d-flex align-items-start gap-3">
-            <div class="bs-card_icon flex-shrink-0"><i class="<?= e($c['icon']) ?>"></i></div>
-            <div>
-              <h3><?= e($c['title']) ?></h3>
-              <p style="margin-bottom:14px;"><?= e($c['text']) ?></p>
-              <ul class="bs-check-list mb-0">
-                <?php foreach ($c['points'] as $pt): ?>
-                <li><?= e($pt) ?></li>
-                <?php endforeach; ?>
-              </ul>
+    <div class="cs-height_45 cs-height_lg_30"></div>
+    <div class="bs-slider-wrap">
+      <div class="bs-slider" data-bs-slider="guarantees">
+        <?php foreach ($commitments as $c): ?>
+        <div>
+          <div class="bs-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="bs-card_icon flex-shrink-0"><i class="<?= e($c['icon']) ?>"></i></div>
+              <div>
+                <h3><?= e($c['title']) ?></h3>
+                <p style="margin-bottom:14px;"><?= e($c['text']) ?></p>
+                <ul class="bs-check-list mb-0">
+                  <?php foreach ($c['points'] as $pt): ?>
+                  <li><?= e($pt) ?></li>
+                  <?php endforeach; ?>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
+        <?php endforeach; ?>
       </div>
-      <?php endforeach; ?>
     </div>
   </div>
 </section>

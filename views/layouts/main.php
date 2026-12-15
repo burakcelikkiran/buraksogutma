@@ -66,6 +66,7 @@ $integrations = [
     <script src="<?= e(asset('assets/js/plugins/wow.min.js')) ?>"></script>
     <script src="<?= e(asset('assets/js/plugins/gsap.min.js')) ?>"></script>
     <script src="<?= e(asset('assets/js/main.js')) ?>"></script>
+    <script src="<?= e(asset('assets/js/burak-sliders.js')) ?>"></script>
     <script src="<?= e(asset('assets/js/cookie-consent.js')) ?>"></script>
     <script src="<?= e(asset('assets/js/service-form.js')) ?>"></script>
     <?php if (site_config('turnstile.enabled', true) && !empty($GLOBALS['HAS_SERVICE_FORM'])): ?>

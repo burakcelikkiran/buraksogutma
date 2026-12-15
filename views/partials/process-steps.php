@@ -35,18 +35,20 @@ $steps = [
       <div class="cs-height_20 cs-height_lg_15"></div>
       <p style="max-width:720px;margin:0 auto;">İlk telefon görüşmesinden cihazınızın sorunsuz çalıştığını birlikte görene kadar her adımı açık, sakin ve planlı bir süreçle yürütüyoruz.</p>
     </div>
-    <div class="cs-height_60 cs-height_lg_40"></div>
-    <div class="row g-4">
-      <?php foreach ($steps as $st): ?>
-      <div class="col-lg-3 col-md-6">
-        <div class="bs-card">
-          <div class="bs-card_icon"><i class="<?= e($st['icon']) ?>"></i></div>
-          <div class="bs-card_step"><?= e($st['num']) ?></div>
-          <h3><?= e($st['title']) ?></h3>
-          <p><?= e($st['text']) ?></p>
+    <div class="cs-height_45 cs-height_lg_30"></div>
+    <div class="bs-slider-wrap">
+      <div class="bs-slider" data-bs-slider="process">
+        <?php foreach ($steps as $st): ?>
+        <div>
+          <div class="bs-card">
+            <div class="bs-card_icon"><i class="<?= e($st['icon']) ?>"></i></div>
+            <div class="bs-card_step"><?= e($st['num']) ?></div>
+            <h3><?= e($st['title']) ?></h3>
+            <p><?= e($st['text']) ?></p>
+          </div>
         </div>
+        <?php endforeach; ?>
       </div>
-      <?php endforeach; ?>
     </div>
   </div>
 </section>

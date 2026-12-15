@@ -1,47 +1,39 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Google Haritalar (Burak Soğutma Özel Servis — 5,0 / 10 yorum) gerçek müşteri yorumları
+ * Kaynak: https://www.google.com/maps/place/Burak+So%C4%9Futma+%C3%96zel+Servis/@40.8234487,29.3716767,17z
+ */
 return [
     [
-        'author' => 'Mehmet K.',
-        'region' => 'Çayırova',
-        'service' => 'Buzdolabı Servisi',
+        'author' => 'Yusuf Ilimdar',
+        'date' => '6 ay önce',
         'rating' => 5,
-        'text' => 'Buzdolabımızın alt kısmı hiç soğutmuyordu, içindeki yiyecekler bozulmadan aynı gün geldiler. Önce arızayı ölçüp ne değişeceğini ve fiyatını söylediler, onay verince yerinde hallettiler. Sözünün arkasında duran dürüst bir ekip.',
+        'text' => 'Rasim ustam’a ilgilerinden dolayı çok teşşekür ederiz tam bir esnaf çok ilgiliydi Ellerine sağlık .',
     ],
     [
-        'author' => 'Selin Y.',
-        'region' => 'Gebze',
-        'service' => 'Çamaşır Makinesi Servisi',
+        'author' => 'burak çelikkıran',
+        'date' => 'Yakın zamanda',
         'rating' => 5,
-        'text' => 'Çamaşır makinesi sıkma yapmıyor ve su boşaltmıyordu. Başka bir yer komple kart değişecek demişti; Burak Soğutma ustası pompayı ve tahliye hattını kontrol edip çok daha makul bir maliyetle sorunu kökten çözdü.',
+        'text' => 'ev eşyaları ve endustriyel soğutma sistemlerinde uzman bir firma. Hizmetleriniz için teşekkürler.',
     ],
     [
-        'author' => 'Hakan D.',
-        'region' => 'Darıca',
-        'service' => 'Ticari Soğutma Servisi',
+        'author' => 'Hüseyin Gürses',
+        'date' => 'Google Yorumu',
         'rating' => 5,
-        'text' => 'Marketimizdeki sütlük dolabı yaz sıcağında derece tutmamaya başlamıştı. Hızlıca müdahale edip fan ve gaz ayarını yaptılar, ürünler zarar görmeden dolap normale döndü. Ticari dolaptan gerçekten anlayan ustalar.',
+        'text' => 'Rasim bey sahibi gayet anlayışlı biri fiyat lari gayet makul',
     ],
     [
-        'author' => 'Ayşe T.',
-        'region' => 'Tuzla',
-        'service' => 'Bulaşık Makinesi Servisi',
+        'author' => 'Tunahan Ertan',
+        'date' => 'Google Yorumu',
         'rating' => 5,
-        'text' => 'Bulaşıklar sürekli lekeli ve soğuk suyla yıkanmış gibi çıkıyordu. Randevu saatinde geldiler, ısıtıcı direncini yerinde değiştirip makineyi test ederek teslim ettiler. Tertemiz çalışıyorlar.',
+        'text' => 'Çok teşekkür ederim, işinin gerçekten ehli.',
     ],
     [
-        'author' => 'Emre A.',
-        'region' => 'Bayramoğlu',
-        'service' => 'Klima Servisi',
+        'author' => 'Murat KAYA',
+        'date' => 'Google Yorumu',
         'rating' => 5,
-        'text' => 'Klimamız yaz başında soğutmuyordu ve hafif koku yapıyordu. Hem detaylı bakımını yaptılar hem de kaçak kontrolü sonrası gaz şarjını tamamladılar. Evin içini hiç kirletmeden işlerini bitirdiler.',
-    ],
-    [
-        'author' => 'Zeynep Ö.',
-        'region' => 'Pendik',
-        'service' => 'Kombi & Ankastre Servisi',
-        'rating' => 5,
-        'text' => 'Kış öncesi kombi bakımı ve ankastre fırın alt rezistans değişimi için çağırdık. Telefonda ne konuşulduysa kapıda da aynısı oldu, ekstra bir masraf çıkarmadılar. Güvenle tavsiye ederim.',
+        'text' => 'İlgi alaka hizmet muhteşem',
     ],
 ];

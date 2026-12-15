@@ -16,7 +16,7 @@ $config = [
     'production_url' => 'https://buraksogutma.com',
     'locale' => 'tr_TR',
     'lang' => 'tr',
-    'asset_version' => '1.0.3',
+    'asset_version' => '1.0.4',
 
     // Şahıs Şirketi Yasal Künye (Canlıya alırken VKN/Veri Sorumlusu adı isteğe göre güncellenebilir)
     'legal' => [
@@ -42,7 +42,7 @@ $config = [
         'lat' => 40.8234487,
         'lng' => 29.3716767,
         'maps_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.2055434199488!2d29.371676700000002!3d40.8234487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cadf1d86df9473%3A0x8eac26041597d9a9!2sBurak%20So%C4%9Futma%20%C3%96zel%20Servis!5e0!3m2!1str!2str!4v1797244455364!5m2!1str!2str',
-        'maps_profile_url' => 'https://www.google.com/maps/search/?api=1&query=Burak+So%C4%9Futma+%C3%96zel+Servis+%C3%87ay%C4%B1rova+Kocaeli',
+        'maps_profile_url' => 'https://www.google.com/maps/place/Burak+So%C4%9Futma+%C3%96zel+Servis/@40.8234487,29.3716767,17z/data=!4m8!3m7!1s0x14cadf1d86df9473:0x8eac26041597d9a9!8m2!3d40.8234487!4d29.3716767!9m1!1b1!16s%2Fg%2F11c4nyy1tf?entry=ttu',
     ],
 
     // Çalışma Saatleri
